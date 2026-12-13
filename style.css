@@ -1,0 +1,199 @@
+/* Border box declaration */
+html {
+  box-sizing: border-box;
+}
+
+/* inherit border-box elements */
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  background-color: #ecefe9;
+  color: #202d29;
+  font-family: Arial, Geneva, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: #174b3a;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.wrapper {
+  width: 97%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 0;
+  background-color: #faf9f5;
+}
+
+.intro {
+  margin: 0 4% 20px;
+  padding: 24px;
+  background-color: #223c34;
+  color: #fffdf5;
+}
+
+h1, h2, p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 6px;
+  font-size: clamp(1.8rem, 4vw, 2.65rem);
+  line-height: 1.12;
+}
+
+h2 {
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* grid starts with one column (mobile) */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 4%;
+  margin: 0 4% 12px;
+}
+
+[class*="col-"] {
+  min-width: 0;
+  padding: 14px;
+}
+
+.col-1 {
+  background-color: #dce9e1;
+}
+
+.col-2 {
+  background-color: #f0e7d4;
+}
+
+.col-3 {
+  background-color: #e8dfc8;
+}
+
+.col-4 {
+  background-color: #dce4ea;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  max-width: 225px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+/* grid-template-areas names the spots where the cards will go */
+.row-5 {
+  grid-template-areas:
+    "left"
+    "middle"
+    "right";
+}
+
+/* grid-area places each card in its corresponding named spot */
+.row-5 article:first-child {
+  grid-area: left;
+}
+
+.row-5 .finishing {
+  grid-area: middle;
+}
+
+.row-5 article:last-child {
+  grid-area: right;
+}
+
+.checklist {
+  margin: 20px 4% 0;
+}
+
+.row.checklist-row {
+  /* auto-fit creates as many columns as will fit and min/max sets sizes */
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+
+  /* grid-auto-rows gives each new row a minimum height */
+  grid-auto-rows: minmax(100px, auto);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist-row li {
+  padding: 12px;
+  background-color: #223c34;
+  color: #fffdf5;
+  font-size: 0.9rem;
+}
+
+.checklist-row strong {
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* Tablet Screen Sizes */
+@media only screen and (min-width: 480px) {
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .row-3 .col-1,
+  .col-3,
+  .col-4 {
+    grid-column: 1 / -1;
+  }
+
+  /* moves the middle card above the other two on tablet */
+  .row-5 {
+    grid-template-areas:
+      "middle middle"
+      "left right";
+  }
+}
+
+/* desktop Sizes */
+@media only screen and (min-width: 768px) {
+  .row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .col-1,
+  .row-3 .col-1 {
+    grid-column: span 1;
+  }
+
+  .col-2 {
+    grid-column: span 2;
+  }
+
+  .col-3 {
+    grid-column: span 3;
+  }
+
+  .col-4 {
+    grid-column: 1 / -1;
+  }
+
+  .row-5 {
+    grid-template-areas: "left middle middle right";
+  }
+}
